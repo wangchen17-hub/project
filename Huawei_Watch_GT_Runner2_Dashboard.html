@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华为WATCH GT Runner 2 用户评价分析</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #D70050;
+            --primary-dark: #A5003C;
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray: #888888;
+            --light-gray: #F5F5F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            border-bottom: 6px solid var(--black);
+            padding-bottom: 30px;
+            margin-bottom: 50px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -2px;
+        }
+
+        .header h1 span {
+            color: var(--primary);
+        }
+
+        .badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 40px;
+            border-top: 3px solid var(--black);
+            padding-top: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .header-meta span {
+            color: var(--gray);
+        }
+
+        .header-meta strong {
+            color: var(--black);
+        }
+
+        /* KPI GRID */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            margin-bottom: 50px;
+            border: 4px solid var(--black);
+        }
+
+        .kpi-card {
+            padding: 35px 25px;
+            border-right: 4px solid var(--black);
+            background: var(--white);
+            position: relative;
+        }
+
+        .kpi-card:last-child {
+            border-right: none;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--primary);
+        }
+
+        .kpi-card.total::before { background: var(--black); }
+        .kpi-card.positive::before { background: #00A651; }
+        .kpi-card.neutral::before { background: #FFB800; }
+        .kpi-card.negative::before { background: var(--primary); }
+        .kpi-card.platform::before { background: var(--primary); }
+
+        .kpi-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .kpi-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -3px;
+        }
+
+        .kpi-card.total .kpi-value { color: var(--black); }
+        .kpi-card.positive .kpi-value { color: #00A651; }
+        .kpi-card.neutral .kpi-value { color: #FFB800; }
+        .kpi-card.negative .kpi-value { color: var(--primary); }
+        .kpi-card.platform .kpi-value { color: var(--primary); }
+
+        .kpi-sub {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* CHARTS GRID */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+            margin-bottom: 50px;
+        }
+
+        .chart-card {
+            border: 4px solid var(--black);
+            background: var(--white);
+        }
+
+        .chart-card:nth-child(1),
+        .chart-card:nth-child(2) {
+            border-bottom: none;
+        }
+
+        .chart-card:nth-child(1) {
+            border-right: 2px solid var(--black);
+        }
+
+        .chart-card:nth-child(2) {
+            border-left: 2px solid var(--black);
+        }
+
+        .chart-header {
+            padding: 20px 25px;
+            border-bottom: 3px solid var(--black);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chart-title {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .chart-number {
+            background: var(--primary);
+            color: var(--white);
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .chart-body {
+            padding: 30px;
+            height: 320px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 100%;
+        }
+
+        /* FULL WIDTH CHART */
+        .chart-card.full {
+            grid-column: span 2;
+            border: 4px solid var(--black);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .chart-card.full .chart-header {
+            border-bottom: none;
+            border-right: 3px solid var(--black);
+        }
+
+        .chart-card.full .chart-body {
+            height: auto;
+            min-height: 300px;
+        }
+
+        .keyword-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .keyword-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .keyword-item:last-child {
+            border-bottom: none;
+        }
+
+        .keyword-rank {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            width: 50px;
+        }
+
+        .keyword-name {
+            flex: 1;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .keyword-bar {
+            width: 200px;
+            height: 8px;
+            background: var(--light-gray);
+            position: relative;
+        }
+
+        .keyword-bar::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: var(--width);
+            background: var(--primary);
+        }
+
+        .keyword-count {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--gray);
+            width: 40px;
+            text-align: right;
+        }
+
+        /* TOPICS GRID */
+        .topics-section {
+            border: 4px solid var(--black);
+            margin-bottom: 50px;
+        }
+
+        .topics-header {
+            padding: 20px 25px;
+            border-bottom: 3px solid var(--black);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topics-title {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .topic-item {
+            padding: 30px 20px;
+            border-right: 3px solid var(--black);
+            border-bottom: 3px solid var(--black);
+            position: relative;
+        }
+
+        .topic-item:nth-child(4),
+        .topic-item:nth-child(8) {
+            border-right: none;
+        }
+
+        .topic-item:nth-child(5),
+        .topic-item:nth-child(6),
+        .topic-item:nth-child(7),
+        .topic-item:nth-child(8) {
+            border-bottom: none;
+        }
+
+        .topic-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .topic-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .topic-indicator {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 30px 30px 0;
+            border-color: transparent var(--primary) transparent transparent;
+        }
+
+        /* INSIGHTS */
+        .insights-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+            border: 4px solid var(--black);
+            margin-bottom: 50px;
+        }
+
+        .insight-card {
+            padding: 35px;
+            border-right: 3px solid var(--black);
+        }
+
+        .insight-card:last-child {
+            border-right: none;
+        }
+
+        .insight-label {
+            display: inline-block;
+            background: var(--black);
+            color: var(--white);
+            padding: 5px 12px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .insight-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .insight-text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--gray);
+        }
+
+        /* FOOTER */
+        .footer {
+            border-top: 6px solid var(--black);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* MEDIA QUERIES */
+        @media (max-width: 1100px) {
+            .kpi-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .kpi-card:nth-child(3) {
+                border-right: none;
+            }
+            .kpi-card:nth-child(4),
+            .kpi-card:nth-child(5) {
+                border-top: 4px solid var(--black);
+            }
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .chart-card:nth-child(1) {
+                border-right: 4px solid var(--black);
+                border-bottom: 4px solid var(--black);
+            }
+            .chart-card:nth-child(2) {
+                border-left: 4px solid var(--black);
+                border-top: none;
+            }
+            .chart-card.full {
+                grid-column: span 1;
+                grid-template-columns: 1fr;
+            }
+            .topics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .topic-item:nth-child(2) {
+                border-right: none;
+            }
+            .topic-item:nth-child(4) {
+                border-right: none;
+            }
+            .topic-item:nth-child(3),
+            .topic-item:nth-child(4) {
+                border-bottom: 3px solid var(--black);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .kpi-card {
+                border-right: none;
+                border-bottom: 4px solid var(--black);
+            }
+            .kpi-card:last-child {
+                border-bottom: none;
+            }
+            .insights-section {
+                grid-template-columns: 1fr;
+            }
+            .insight-card {
+                border-right: none;
+                border-bottom: 3px solid var(--black);
+            }
+            .footer {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-top">
+                <h1>华为WATCH GT Runner 2 <span>用户评价分析</span></h1>
+                <div class="badge">BRUTALIST DASHBOARD</div>
+            </div>
+            <div class="header-meta">
+                <span>数据周期: <strong>2026.04.24 - 05.24</strong></span>
+                <span>数据来源: <strong>小红书/抖音/知乎/什么值得买/B站等</strong></span>
+                <span>更新: <strong>2026-05-24</strong></span>
+            </div>
+        </header>
+
+        <!-- KPI GRID -->
+        <div class="kpi-grid">
+            <div class="kpi-card total">
+                <div class="kpi-label">总评价数</div>
+                <div class="kpi-value">51</div>
+                <div class="kpi-sub">条数据</div>
+            </div>
+            <div class="kpi-card positive">
+                <div class="kpi-label">正面评价</div>
+                <div class="kpi-value">37</div>
+                <div class="kpi-sub">72.5%</div>
+            </div>
+            <div class="kpi-card neutral">
+                <div class="kpi-label">中性评价</div>
+                <div class="kpi-value">13</div>
+                <div class="kpi-sub">25.5%</div>
+            </div>
+            <div class="kpi-card negative">
+                <div class="kpi-label">负面评价</div>
+                <div class="kpi-value">1</div>
+                <div class="kpi-sub">2.0%</div>
+            </div>
+            <div class="kpi-card platform">
+                <div class="kpi-label">覆盖平台</div>
+                <div class="kpi-value">8+</div>
+                <div class="kpi-sub">个平台</div>
+            </div>
+        </div>
+
+        <!-- CHARTS GRID -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">平台分布</div>
+                    <div class="chart-number">6组</div>
+                </div>
+                <div class="chart-body">
+                    <div class="chart-container">
+                        <canvas id="platformChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">情感分布</div>
+                    <div class="chart-number">3组</div>
+                </div>
+                <div class="chart-body">
+                    <div class="chart-container">
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KEYWORDS & TOPICS -->
+        <div class="chart-card full">
+            <div>
+                <div class="chart-header">
+                    <div class="chart-title">正面评价关键词</div>
+                    <div class="chart-number">TOP 10</div>
+                </div>
+                <div class="chart-body">
+                    <div class="keyword-list">
+                        <div class="keyword-item">
+                            <div class="keyword-rank">01</div>
+                            <div class="keyword-name">跑步</div>
+                            <div class="keyword-bar" style="--width: 100%"></div>
+                            <div class="keyword-count">8</div>
+                        </div>
+                        <div class="keyword-item">
+                            <div class="keyword-rank">02</div>
+                            <div class="keyword-name">马拉松</div>
+                            <div class="keyword-bar" style="--width: 62.5%"></div>
+                            <div class="keyword-count">5</div>
+                        </div>
+                        <div class="keyword-item">
+                            <div class="keyword-rank">03</div>
+                            <div class="keyword-name">轻盈</div>
+                            <div class="keyword-bar" style="--width: 50%"></div>
+                            <div class="keyword-count">4</div>
+                        </div>
+                        <div class="keyword-item">
+                            <div class="keyword-rank">04</div>
+                            <div class="keyword-name">续航</div>
+                            <div class="keyword-bar" style="--width: 37.5%"></div>
+                            <div class="keyword-count">3</div>
+                        </div>
+                        <div class="keyword-item">
+                            <div class="keyword-rank">05</div>
+                            <div class="keyword-name">精准</div>
+                            <div class="keyword-bar" style="--width: 37.5%"></div>
+                            <div class="keyword-count">3</div>
+                        </div>
+                        <div class="keyword-item">
+                            <div class="keyword-rank">06</div>
+                            <div class="keyword-name">专业</div>
+                            <div class="keyword-bar" style="--width: 37.5%"></div>
+                            <div class="keyword-count">3</div>
+                        </div>
+                        <div class="keyword-item">
+                            <div class="keyword-rank">07</div>
+                            <div class="keyword-name">颜值</div>
+                            <div class="keyword-bar" style="--width: 37.5%"></div>
+                            <div class="keyword-count">3</div>
+                        </div>
+                        <div class="keyword-item">
+                            <div class="keyword-rank">08</div>
+                            <div class="keyword-name">心率</div>
+                            <div class="keyword-bar" style="--width: 25%"></div>
+                            <div class="keyword-count">2</div>
+                        </div>
+                        <div class="keyword-item">
+                            <div class="keyword-rank">09</div>
+                            <div class="keyword-name">钛合金</div>
+                            <div class="keyword-bar" style="--width: 25%"></div>
+                            <div class="keyword-count">2</div>
+                        </div>
+                        <div class="keyword-item">
+                            <div class="keyword-rank">10</div>
+                            <div class="keyword-name">佩戴</div>
+                            <div class="keyword-bar" style="--width: 25%"></div>
+                            <div class="keyword-count">2</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="chart-header">
+                    <div class="chart-title">用户关注热点</div>
+                    <div class="chart-number">TOP 8</div>
+                </div>
+                <div class="chart-body">
+                    <div class="chart-container">
+                        <canvas id="topicChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOPICS GRID -->
+        <div class="topics-section">
+            <div class="topics-header">
+                <div class="topics-title">话题热度排行</div>
+            </div>
+            <div class="topics-grid">
+                <div class="topic-item">
+                    <div class="topic-name">轻量化设计</div>
+                    <div class="topic-value">15</div>
+                    <div class="topic-indicator"></div>
+                </div>
+                <div class="topic-item">
+                    <div class="topic-name">GPS精准定位</div>
+                    <div class="topic-value">12</div>
+                    <div class="topic-indicator"></div>
+                </div>
+                <div class="topic-item">
+                    <div class="topic-name">马拉松模式</div>
+                    <div class="topic-value">10</div>
+                    <div class="topic-indicator"></div>
+                </div>
+                <div class="topic-item">
+                    <div class="topic-name">续航能力</div>
+                    <div class="topic-value">9</div>
+                    <div class="topic-indicator"></div>
+                </div>
+                <div class="topic-item">
+                    <div class="topic-name">对比佳明</div>
+                    <div class="topic-value">8</div>
+                    <div class="topic-indicator"></div>
+                </div>
+                <div class="topic-item">
+                    <div class="topic-name">心率监测</div>
+                    <div class="topic-value">7</div>
+                    <div class="topic-indicator"></div>
+                </div>
+                <div class="topic-item">
+                    <div class="topic-name">表盘生态</div>
+                    <div class="topic-value">5</div>
+                    <div class="topic-indicator"></div>
+                </div>
+                <div class="topic-item">
+                    <div class="topic-name">价格讨论</div>
+                    <div class="topic-value">4</div>
+                    <div class="topic-indicator"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="insights-section">
+            <div class="insight-card">
+                <div class="insight-label">核心发现</div>
+                <div class="insight-title">正面率72.5%，轻量化是核心卖点</div>
+                <div class="insight-text">
+                    华为Watch GT Runner2用户口碑整体向好。正面评价主要集中于轻量化设计（34.5g超轻机身）、GPS精准定位（立体悬浮天线+AI算法）、专业马拉松模式。负面评价仅1条，涉及掉漆质量问题。价格敏感度中等，1600-2100元为主要讨论价位段。
+                </div>
+            </div>
+            <div class="insight-card">
+                <div class="insight-label">用户画像</div>
+                <div class="insight-title">专业跑者为主，场景覆盖训练与赛事</div>
+                <div class="insight-text">
+                    目标用户以专业跑者和马拉松爱好者为主，核心使用场景包括：日常训练监测、马拉松赛事参与、运动数据对比分析。表盘生态和APP兼容性是重要的加分项，用户对华为生态的协同性给予积极评价。
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>数据来源: 小红书/抖音/知乎/什么值得买/B站/Instagram/Facebook/Twitter</span>
+            <span>生成时间: 2026-05-24</span>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Platform Chart
+        new Chart(document.getElementById('platformChart'), {
+            type: 'bar',
+            data: {
+                labels: ['小红书', '抖音', '知乎', '什么值得买', 'Bilibili', '其他'],
+                datasets: [{
+                    data: [10, 5, 8, 4, 1, 23],
+                    backgroundColor: '#D70050',
+                    borderWidth: 0,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#000', lineWidth: 2 },
+                        ticks: { font: { family: 'Space Grotesk', size: 12, weight: 700 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Space Grotesk', size: 11, weight: 600 }, color: '#888' }
+                    }
+                }
+            }
+        });
+
+        // Topic Chart
+        new Chart(document.getElementById('topicChart'), {
+            type: 'bar',
+            data: {
+                labels: ['轻量化', 'GPS', '马拉松', '续航', '对比佳明', '心率', '表盘', '价格'],
+                datasets: [{
+                    data: [15, 12, 10, 9, 8, 7, 5, 4],
+                    backgroundColor: '#D70050',
+                    borderWidth: 0,
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Space Grotesk', size: 11, weight: 600 }, color: '#888' }
+                    },
+                    x: {
+                        beginAtZero: true,
+                        grid: { color: '#000', lineWidth: 2 },
+                        ticks: { font: { family: 'Space Grotesk', size: 12, weight: 700 } }
+                    }
+                }
+            }
+        });
+
+        // Sentiment Chart
+        new Chart(document.getElementById('sentimentChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['正面', '中性', '负面'],
+                datasets: [{
+                    data: [37, 13, 1],
+                    backgroundColor: ['#00A651', '#FFB800', '#D70050'],
+                    borderWidth: 4,
+                    borderColor: '#000',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: { family: 'Space Grotesk', size: 12, weight: 700 },
+                            padding: 20,
+                            usePointStyle: true,
+                            pointStyle: 'rect'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
